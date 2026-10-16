@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class Client {
 
     public static void main(String[] args) throws Exception{
-        Socket socket = new Socket("localhost", 5000);
+        Socket socket = new Socket("localhost", 5555);
         PrintWriter out = new PrintWriter(socket.getOutputStream(),true);
         new Receiver(socket).start();
         Scanner scanner = new Scanner(System.in);

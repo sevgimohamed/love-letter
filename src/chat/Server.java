@@ -38,8 +38,8 @@ public class Server {
     }
 
     public static void main(String[] args) throws Exception {
-        ServerSocket serverSocket = new ServerSocket(5000);
-        System.out.println("Serber läuft");
+        ServerSocket serverSocket = new ServerSocket(5555);
+        System.out.println("Server läuft");
         while (true) {
             Socket socket = serverSocket.accept();
             new ClientHandler(socket).start();
