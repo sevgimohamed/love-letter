@@ -13,6 +13,10 @@ public class Card {
         this.value = value;
     }
     // gibt den Namen zurück
+    public String getName(){
+        return name;
+    }
+    // gibt den Wert zurück
     public int getValue() {
         return value;
     }
