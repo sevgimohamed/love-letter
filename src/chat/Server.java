@@ -52,4 +52,14 @@ public class Server {
             new ClientHandler(socket).start(); // eigener Thread pro Client
         }
     }
+    //schickt eine Nachricht an genau einen Client
+    static synchronized boolean sendToName(String name, String nachricht){
+        for(ClientHandler c : clients){
+            if(c.getNickname().equals(name)){
+                c.send(nachricht);
+                return true;
+            }
+        }
+        return false;
+    }
 }
