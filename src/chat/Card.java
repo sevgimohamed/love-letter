@@ -20,6 +20,10 @@ public class Card {
     public int getValue() {
         return value;
     }
+    //prüft ob ein eingegebener Text zum Namen der Karte passt
+    public boolean matches(String text) {
+        return name.replace(" ", "").equalsIgnoreCase(text.replace(" ", ""));
+    }
     // gibt die Karte zurück
     @Override
     public String toString(){

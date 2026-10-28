@@ -11,6 +11,8 @@ import java.util.Random;
 public class Deck {
     // die Karten im Stapel, die letzte Karte in der Liste ist die Oberste
     private ArrayList<Card> cards = new ArrayList<>();
+    //die namen aller kARTEN
+    private static final String[] NAMES = {"Guard", "Priesr", "Baron", "Handmaid", "Prince", "Kind","Countess","Princess", "Phantom", "Occulist", "Mirror", "Black Mark", "Doppelganger"};
 
     // erzeugt ein neues Deck mit allen Karten(noch nicht gemischt)
     public Deck(){
@@ -40,6 +42,15 @@ public class Deck {
         for(int i = 0; i < count ; i++){
             cards.add(new Card(name, value));
         }
+    }
+    // prüft ob es eine Karte mit diesem Namen im Spiel gibt
+    public static boolean isCardName(String text){
+        for (String name : NAMES){
+            if(new Card(name, 0).matches(text)){
+                return true;
+            }
+        }
+        return false;
     }
     // mischt die Karten
     public void shuffle() {

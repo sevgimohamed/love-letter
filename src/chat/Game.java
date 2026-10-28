@@ -23,6 +23,8 @@ public class Game {
     private Card removedCard;
     // sobald das Spiel gestartet wurde
     private boolean started = false;
+    //wenn jemand gewonnen hat
+    private boolean finished = false;
     // posiiton des Spielers in der Liste der gerade am Zug ist
     private int currentIndex = 0;
 
@@ -33,6 +35,10 @@ public class Game {
     //prüft ob das Spiel schon gestartet wurde
     public boolean isStarted() {
         return started;
+    }
+    //prüft ob das Siel zu Ende ist
+    public boolean isFinished(){
+        return finished;
     }
     // prüft ob die höchste Spielerzahl erreicht ist
     public boolean isFull(){
