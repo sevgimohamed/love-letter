@@ -18,7 +18,7 @@ public class Commands {
         if(befehl.equals("create")){
             create(client);
         }
-        else if(befehl.equals("joing")){
+        else if(befehl.equals("join")){
             join(client);
         }
         else if(befehl.equals("start")){
@@ -34,7 +34,7 @@ public class Commands {
             help(client);
         }
         else {
-            error(client, "Unbekannter Befehl. Mit /help siehst ud alle Befhele.");
+            error(client, "Unbekannter Befehl. Mit /help siehst du alle Befehle.");
         }
     }
     // schickt eine Fehlermeldung an einen Client
@@ -98,7 +98,7 @@ public class Commands {
         }
         String ziel = rest.substring(0, leer);
         String nachricht = rest.substring(leer + 1).trim();
-        boolean gefunden = Server.sendToName(ziel, "Direkt von " + client.getNickname() + "] " + nachricht);
+        boolean gefunden = Server.sendToName(ziel, "[Direkt von " + client.getNickname() + "] " + nachricht);
         if(gefunden){
             client.send("[Direkt an " + ziel + "] " + nachricht);
         } else {
@@ -109,7 +109,7 @@ public class Commands {
     private static void help(ClientHandler client){
         client.send("[Hilfe] /create = Spiel erzeugen");
         client.send("[Hilfe] /join = dem Spiel beitreten");
-        client.send("[Hilfe] /start = Spiel starten (midnestens 2 Spieler)");
+        client.send("[Hilfe] /start = Spiel starten (mindestens 2 Spieler)");
         client.send("[Hilfe] /score = Tokens anzeigen");
         client.send("[Hilfe] /msg Name Text = Direktnachricht");
         client.send("[Hilfe] bye = Chat verlassen");

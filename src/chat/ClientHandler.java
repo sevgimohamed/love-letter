@@ -45,20 +45,25 @@ public class ClientHandler extends Thread {
                 if (nickname == null) {
                     return; // Client ist schon weg
                 }
-                // leer oder vergeben = nicht erlaubt
-                angemeldet = Server.addClient(this);
+                nickname = nickname.trim();
+                // leer oder mit Leerzeichen oder vergeben = nicht erlaubt
+                angemeldet = !nickname.equals("") && !nickname.contains(" ") && Server.addClient(this);
                 if (!angemeldet) {
-                    send("Nickname already taken.");
+                    send("Nickname is empty, contains spaces or is already taken.");
                 }
             }
             // 2. Begrüßen, andere informieren
             send("welcome " + nickname);
             Server.sentToOthers(nickname + " joined the room", this);
 
-            // 3. Jede Zeile an alle schicken, bis bye
+            // 3. Jede Zeile an alle schicken, bis bye und Befehle ausführen
             String zeile = in.readLine();
             while (zeile != null && !zeile.equals("bye")){
-                Server.sendToAll(nickname + ": " + zeile);
+                if(zeile.startsWith("/")) {
+                    Commands.handle(this, zeile);
+                }else {
+                    Server.sendToAll(nickname + ": " + zeile);
+                }
                 zeile = in.readLine();
             }
         } catch (Exception e) {
