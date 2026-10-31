@@ -1,0 +1,11 @@
+chat/Deck.class
+chat/ClientHandler.class
+chat/Player.class
+chat/Card.class
+chat/PlayerTest.class
+chat/Game.class
+chat/Client.class
+chat/Receiver.class
+chat/Server.class
+chat/DeckTest.class
+chat/Commands.class

@@ -88,6 +88,16 @@ public class Commands {
             game.startGame();
         }
     }
+    //wird aufgerufen wenn ein clinet weg ist
+    public static synchronized void playerLeft(String name){
+        if(game == null){
+            return;
+        }
+        boolean ended = game.leave(name);
+        if(ended || game.isFinished() || game.getPlayers().isEmpty()){
+            game = null;
+        }
+    }
     //zerlegt die Eingabe in Karte, Ziel und geratene Karte, ruft game.play() auf und schickt einem Fehler die Meldung
     private static void play(ClientHandler client, String rest) {
         if(game == null){
@@ -95,10 +105,10 @@ public class Commands {
             return;
         }
         if(rest.equals("")){
-            error(client, "Benutzung: /paly Karte [Ziel] [geratene Karte]");
+            error(client, "Benutzung: /play Karte [Ziel] [geratene Karte]");
             return;
         }
-        String[] teile = rest.split("\\s+");
+        String[] teile = rest.split("\\s+", 3);
         String karte = teile[0];
         String ziel = "";
         if(teile.length > 1){
@@ -158,7 +168,8 @@ public class Commands {
         client.send("[Hilfe] /create = Spiel erzeugen");
         client.send("[Hilfe] /join = dem Spiel beitreten");
         client.send("[Hilfe] /play Karte [Ziel] [geratene Karte] = Karte spielen, z.Bsp. /play guard Bob priest");
-        client.send("[Hilfe] /hand = deine Handkarten anzeigenplay");
+        client.send("[Hilfe] /play doppelganger Ziel kopieren [Karte] = Doppelganger mit Kopieren (sonst ohne 'kopieren')");
+        client.send("[Hilfe] /hand = deine Handkarten anzeigen");
         client.send("[Hilfe] /start = Spiel starten (mindestens 2 Spieler)");
         client.send("[Hilfe] /score = Tokens anzeigen");
         client.send("[Hilfe] /msg Name Text = Direktnachricht");

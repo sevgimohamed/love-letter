@@ -1,6 +1,7 @@
 package chat;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 // ein spieler im Spiel
 // hat einen Namen(der Nickname aus dem Chat)
@@ -18,9 +19,20 @@ public class Player {
     private boolean eliminated = false;
     // Anzahl der Tokens of Affection
     private int tokens = 0;
+    // wenn der nächste Karteneffekt auf den Spieler zurückgeworfen wird
+    private boolean mirrorActive = false;
+
+    //geheime Vorhersage des Phantoms
+    private String curse = null;
+
+    //Tage siet dem letzten Date
+    private final int daysSinceDate;
+
+
     //erzeugt einen Spieler
     public Player(String name){
         this.name = name;
+        this.daysSinceDate = new Random().nextInt(31);
     }
     // gibt den Namen zurück
     public String getName(){
@@ -99,6 +111,29 @@ public class Player {
         discardPile.addAll(hand);
         hand.clear();
     }
+    //legt alle Handkarten auf den Ablagestapel
+    public void discardHand(){
+        discardPile.addAll(hand);
+        hand.clear();
+    }
+    //prüft ob der mirror actuve ist
+    public boolean isMirrorActive(){
+        return mirrorActive;
+    }
+    //schaltet spiegel ein oder aus
+    public void setMirrorActive(boolean value){
+        mirrorActive = value;
+    }
+    //gibt die Vorhersage des Phantom-Fluchs zurück
+    public String getCurse(){
+        return curse;
+    }
+    public void setCurse(String value) {
+        curse = value;
+    }
+    public int getDaysSinceDate() {
+        return daysSinceDate;
+    }
     // gibt die Anzahl der Tokens zurück
     public int getTokens(){
         return tokens;
@@ -112,6 +147,8 @@ public class Player {
         discardPile.clear();
         protectedByHandmaid = false;
         eliminated = false;
+        mirrorActive = false;
+        curse = null;
     }
 
 }

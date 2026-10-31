@@ -12,7 +12,7 @@ public class Deck {
     // die Karten im Stapel, die letzte Karte in der Liste ist die Oberste
     private ArrayList<Card> cards = new ArrayList<>();
     //die namen aller kARTEN
-    private static final String[] NAMES = {"Guard", "Priesr", "Baron", "Handmaid", "Prince", "Kind","Countess","Princess", "Phantom", "Occulist", "Mirror", "Black Mark", "Doppelganger"};
+    private static final String[] NAMES = {"Guard", "Priest", "Baron", "Handmaid", "Prince", "King","Countess","Princess", "Phantom", "Occultist", "Mirror", "Black Mark", "Doppelganger"};
 
     // erzeugt ein neues Deck mit allen Karten(noch nicht gemischt)
     public Deck(){
@@ -27,7 +27,7 @@ public class Deck {
 
         //neue Karten
         addCards("Phantom", 0, 3);
-        addCards("Occulist", 3,3);
+        addCards("Occultist", 3,3);
         addCards("Mirror", 4,4);
         addCards("Black Mark", 5,4);
 
