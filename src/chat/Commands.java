@@ -3,7 +3,8 @@ package chat;
 //verarbeitet die Serverbefehle, die mit "/" beginnen
 
 public class Commands {
-    private static Game game;
+
+    private static Game game = null;
     //führt einen Befehl aus
     public static synchronized void handle(ClientHandler client, String line){
         String text = line.substring(1).trim();
@@ -23,6 +24,12 @@ public class Commands {
         }
         else if(befehl.equals("start")){
             start(client);
+        }
+        else if(befehl.equals("play")){
+            play(client,rest);
+        }
+        else if(befehl.equals("hand")){
+            hand(client);
         }
         else if(befehl.equals("score")){
             score(client);
@@ -76,9 +83,50 @@ public class Commands {
         }else if(game.isStarted()){
             error(client, "Das Spiel läuft schon.");
         }else if(game.getPlayers().size() < Game.MIN_PLAYERS) {
-            error(client, "Zu wenig Spieler: mindenstens " + Game.MIN_PLAYERS + " notig.");
+            error(client, "Zu wenig Spieler: mindestens " + Game.MIN_PLAYERS + " notig.");
         } else {
-            game.startRound();
+            game.startGame();
+        }
+    }
+    //zerlegt die Eingabe in Karte, Ziel und geratene Karte, ruft game.play() auf und schickt einem Fehler die Meldung
+    private static void play(ClientHandler client, String rest) {
+        if(game == null){
+            error(client, "Es gibt noch kein Spiel.");
+            return;
+        }
+        if(rest.equals("")){
+            error(client, "Benutzung: /paly Karte [Ziel] [geratene Karte]");
+            return;
+        }
+        String[] teile = rest.split("\\s+");
+        String karte = teile[0];
+        String ziel = "";
+        if(teile.length > 1){
+            ziel = teile[1];
+        }
+        String raten = "";
+        if(teile.length > 2){
+            raten = teile[2];
+        }
+        String fehler = game.play(client.getNickname(), karte, ziel, raten);
+        if(fehler != null){
+            error(client, fehler);
+        }
+        if(game.isFinished()){
+            game = null;
+        }
+    }
+    //zeigt dem Spieler seine Handkarten(geheim)
+    private static void hand(ClientHandler client){
+        if(game==null){
+            error(client,"Es gibt noch kein Spiel");
+            return;
+        }
+        Player player = game.findPlayer(client.getNickname());
+        if(player == null){
+            error(client, "Du bist nicht im Spiel.");
+        } else {
+            client.send("[Hand] Deine Karten: " + player.handToText());
         }
     }
     // zeigt den Punktestand an
@@ -109,6 +157,8 @@ public class Commands {
     private static void help(ClientHandler client){
         client.send("[Hilfe] /create = Spiel erzeugen");
         client.send("[Hilfe] /join = dem Spiel beitreten");
+        client.send("[Hilfe] /play Karte [Ziel] [geratene Karte] = Karte spielen, z.Bsp. /play guard Bob priest");
+        client.send("[Hilfe] /hand = deine Handkarten anzeigenplay");
         client.send("[Hilfe] /start = Spiel starten (mindestens 2 Spieler)");
         client.send("[Hilfe] /score = Tokens anzeigen");
         client.send("[Hilfe] /msg Name Text = Direktnachricht");

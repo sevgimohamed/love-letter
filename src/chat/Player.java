@@ -46,8 +46,7 @@ public class Player {
     // sucht eine Karte auf der Hand anhand ihres Namens
     public Card findCard(String cardName){
         for(Card card : hand) {
-            if(card.getName().equalsIgnoreCase(cardName.trim()))
-            {
+            if(card.matches(cardName.trim())) {
                 return card;
             }
         }
@@ -86,7 +85,7 @@ public class Player {
     public boolean isProtected() {
         return protectedByHandmaid;
     }
-    // schlatet den Schitz der Handmaid ein oder aus
+    // schaltet den Schutz der Handmaid ein oder aus
     public void setProtected(boolean value){
         protectedByHandmaid = value;
     }
