@@ -6,33 +6,31 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 
-// bedient auf dem Server genau einen Client
-
-
+/** bedient auf dem Server genau einen Client */
 public class ClientHandler extends Thread {
-    // Verbindung zum Client
+    /** Verbindung zum Client */
     private final Socket socket;
-    // zum Senden von Text an den Client
+    /** zum Senden von Text an den Client */
     private PrintWriter out;
-    // Nickname des Clients
+    /** Nickname des Clients */
     private String nickname;
-    // wenn der Client mit freiem Nickname angemeldet ist
+    /** wenn der Client mit freiem Nickname angemeldet ist */
     private  boolean angemeldet = false;
 
-    // socket Verbindung zum Client
+    /** socket Verbindung zum Client */
     public ClientHandler(Socket socket) {
         this.socket = socket;
     }
-    // schickt eine Nachricht an diesen Client
+    /** schickt eine Nachricht an diesen Client */
     public void send(String nachricht){
         out.println(nachricht);
     }
-    // gibt Nickname zurück
+    /** gibt Nickname zurück */
     public String getNickname(){
         return nickname;
     }
 
-    // läuft automatisch nach start()
+    /** läuft automatisch nach start() */
     public void run() {
         try {
             //in = Nachrichten vom Client, out = Nachrichten an den Client
@@ -74,19 +72,20 @@ public class ClientHandler extends Thread {
         }
     }
 
-    // Meldet den Client ab
-    // aus der Liste des Servers entfernen
-    // Verbindung schließen
-        private void verlassen(){
-            if (angemeldet){
-                Server.removeClient(this);
-                Server.sendToAll(nickname + " left the room");
-            }
-            try {
-                socket.close();
-            } catch (IOException e) {
-                // beim Schließen nichts mehr zu tun, Fehler ignorieren
-            }
+    /**
+     * Meldet den Client ab
+     * aus der Liste des Servers entfernen
+     * Verbindung schließen
+     */
+    private void verlassen(){
+        if (angemeldet){
+            Server.removeClient(this);
+            Server.sendToAll(nickname + " left the room");
         }
-
+        try {
+            socket.close();
+        } catch (IOException e) {
+            // beim Schließen nichts mehr zu tun, Fehler ignorieren
+        }
+    }
 }

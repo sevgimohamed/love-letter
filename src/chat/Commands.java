@@ -1,11 +1,10 @@
 package chat;
 
-//verarbeitet die Serverbefehle, die mit "/" beginnen
-
+/** verarbeitet die Serverbefehle, die mit "/" beginnen */
 public class Commands {
 
     private static Game game = null;
-    //führt einen Befehl aus
+    /** führt einen Befehl aus */
     public static synchronized void handle(ClientHandler client, String line){
         String text = line.substring(1).trim();
         String befehl = text;
@@ -44,11 +43,11 @@ public class Commands {
             error(client, "Unbekannter Befehl. Mit /help siehst du alle Befehle.");
         }
     }
-    // schickt eine Fehlermeldung an einen Client
+    /** schickt eine Fehlermeldung an einen Client */
     private static void error(ClientHandler client, String text){
         client.send("[Fehler] " + text);
     }
-    //erzeugt ein Spiel, der Ersteller ist automatisch dabei
+    /** erzeugt ein Spiel, der Ersteller ist automatisch dabei */
     private static void create(ClientHandler client){
         if(game != null) {
             error(client, "Es gibt schon ein Spiel.");
@@ -58,7 +57,7 @@ public class Commands {
         game.addPlayer(new Player(client.getNickname()));
         Server.sendToAll("[Spiel] "+ client.getNickname() + " hat ein Spiel erzeugt. Betreten mit /join");
     }
-    //join: Tritt dem Spiel bei (nur, solange es nicht gestarted ist)
+    /** join: Tritt dem Spiel bei (nur, solange es nicht gestarted ist) */
     private static void join(ClientHandler client){
         String name = client.getNickname();
         if(game == null) {
@@ -74,7 +73,7 @@ public class Commands {
             game.sendToPlayers("[Spiel] " + name + " ist dem Spiel beigetreten (" + game.getPlayers().size() + " Spieler).");
         }
     }
-    //startet das Spiel(wenn genug Spieler da sind)
+    /** startet das Spiel(wenn genug Spieler da sind) */
     private static void start(ClientHandler client){
         if(game == null){
             error(client, "Es gibt noch kein Spiel. Erzeuge eins mit /create.");
@@ -88,7 +87,7 @@ public class Commands {
             game.startGame();
         }
     }
-    //wird aufgerufen wenn ein clinet weg ist
+    /** wird aufgerufen wenn ein clinet weg ist */
     public static synchronized void playerLeft(String name){
         if(game == null){
             return;
@@ -98,7 +97,7 @@ public class Commands {
             game = null;
         }
     }
-    //zerlegt die Eingabe in Karte, Ziel und geratene Karte, ruft game.play() auf und schickt einem Fehler die Meldung
+    /** zerlegt die Eingabe in Karte, Ziel und geratene Karte, ruft game.play() auf und schickt einem Fehler die Meldung */
     private static void play(ClientHandler client, String rest) {
         if(game == null){
             error(client, "Es gibt noch kein Spiel.");
@@ -126,7 +125,7 @@ public class Commands {
             game = null;
         }
     }
-    //zeigt dem Spieler seine Handkarten(geheim)
+    /** zeigt dem Spieler seine Handkarten(geheim) */
     private static void hand(ClientHandler client){
         if(game==null){
             error(client,"Es gibt noch kein Spiel");
@@ -139,7 +138,7 @@ public class Commands {
             client.send("[Hand] Deine Karten: " + player.handToText());
         }
     }
-    // zeigt den Punktestand an
+    /** zeigt den Punktestand an */
     private static void score(ClientHandler client) {
         if(game == null) {
             error(client, "Es gibt noch kein Spiel.");
@@ -147,7 +146,7 @@ public class Commands {
             client.send(game.scoreText());
         }
     }
-    //schickt eine Direktnachricht an einen Client
+    /** schickt eine Direktnachricht an einen Client */
     private static void msg(ClientHandler client, String rest){
         int leer = rest.indexOf(" ");
         if(leer < 0){
@@ -163,7 +162,7 @@ public class Commands {
             error(client, "Es gibt keinen Client namens " + ziel + ".");
         }
     }
-    //zeigt alle Befehle an
+    /** zeigt alle Befehle an */
     private static void help(ClientHandler client){
         client.send("[Hilfe] /create = Spiel erzeugen");
         client.send("[Hilfe] /join = dem Spiel beitreten");

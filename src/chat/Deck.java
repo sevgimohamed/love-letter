@@ -4,17 +4,19 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
 
-// der nachziehstapel
-// enthält beim Erstellen alle 32 Karten (16 Original + 16 neue)
-// kann gemischt werden
-// von hier ziehen die Spieler ihre Karten
+/**
+ * der nachziehstapel
+ * enthält beim Erstellen alle 32 Karten (16 Original + 16 neue)
+ * kann gemischt werden
+ * von hier ziehen die Spieler ihre Karten
+ */
 public class Deck {
-    // die Karten im Stapel, die letzte Karte in der Liste ist die Oberste
+    /** die Karten im Stapel, die letzte Karte in der Liste ist die Oberste */
     private ArrayList<Card> cards = new ArrayList<>();
-    //die namen aller kARTEN
+    /** die namen aller kARTEN */
     private static final String[] NAMES = {"Guard", "Priest", "Baron", "Handmaid", "Prince", "King","Countess","Princess", "Phantom", "Occultist", "Mirror", "Black Mark", "Doppelganger"};
 
-    // erzeugt ein neues Deck mit allen Karten(noch nicht gemischt)
+    /** erzeugt ein neues Deck mit allen Karten(noch nicht gemischt) */
     public Deck(){
         addCards("Guard", 1, 5);
         addCards("Priest", 2, 2);
@@ -37,13 +39,13 @@ public class Deck {
         cards.add(new Card("Doppelganger", zufall.nextInt(9)));
     }
 
-    // legt mehrere gleiche Karten ins Deck
+    /** legt mehrere gleiche Karten ins Deck */
     private void addCards(String name, int value, int count){
         for(int i = 0; i < count ; i++){
             cards.add(new Card(name, value));
         }
     }
-    // prüft ob es eine Karte mit diesem Namen im Spiel gibt
+    /** prüft ob es eine Karte mit diesem Namen im Spiel gibt */
     public static boolean isCardName(String text){
         for (String name : NAMES){
             if(new Card(name, 0).matches(text)){
@@ -52,22 +54,22 @@ public class Deck {
         }
         return false;
     }
-    // mischt die Karten
+    /** mischt die Karten */
     public void shuffle() {
         Collections.shuffle(cards);
     }
-    //zieht die oberste Karte vom Stapel
+    /** zieht die oberste Karte vom Stapel */
     public Card draw() {
         if(cards.isEmpty()) {
             return null;
         }
         return cards.remove(cards.size() - 1);
     }
-    // prüft, ob das deck leer ist
+    /** prüft, ob das deck leer ist */
     public boolean isEmpty() {
         return cards.isEmpty();
     }
-    // gibt die Anzahl der Karten im Deck zurück
+    /** gibt die Anzahl der Karten im Deck zurück */
     public int size() {
         return cards.size();
     }
