@@ -20,6 +20,22 @@
 </ol>
 <p>Selbst bauen: <code>mvn package</code>. Die JARs liegen danach im Ordner <code>target</code>.</p>
 
+<h2>Grafische Oberfläche (JavaFX)</h2>
+<p>Statt des Kommandozeilen-Clients gibt es eine grafische Oberfläche. Der Server bleibt gleich.</p>
+<ol>
+  <li>Server starten (wie oben).</li>
+  <li>Oberfläche starten:<br><code>java -jar love-letter-1.0-SNAPSHOT-jar-with-dependencies.jar</code><br>
+      Läuft der Server auf einem anderen Rechner, den Namen dahinter schreiben, z. B. <code>... .jar 192.168.0.5</code>.</li>
+  <li>Für jeden Spieler ein eigenes Fenster starten. Den Nickname als erste Zeile eintippen.</li>
+</ol>
+<ul>
+  <li>Oben: der Chat (globale und private Nachrichten).</li>
+  <li>Darunter: die Spielereignisse (Karten, Züge, Ausscheiden, Meldungen vom Server).</li>
+  <li>Unten: Eingabefeld und Knopf <b>Senden</b> (auch Enter). Hier tippt man Nachrichten und Befehle wie <code>/play guard Bob priest</code>.</li>
+  <li>Rechts: ein Herz mit dem Titel Love Letter.</li>
+</ul>
+<p>Das GUI-JAR enthält JavaFX für das Betriebssystem, auf dem es gebaut wurde (hier macOS).</p>
+
 <h2>Befehle</h2>
 <p>Normale Zeilen gehen an alle. Befehle beginnen mit <code>/</code>.</p>
 <table border="1" cellpadding="4" cellspacing="0">

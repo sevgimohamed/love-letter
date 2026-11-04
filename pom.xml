@@ -12,13 +12,25 @@
     <properties>
         <maven.compiler.release>27</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- JavaFX-Version: falls Maven sie nicht findet, die Version aus dem javafxdemo der Tutoren nehmen -->
+        <javafx.version>25.0.1</javafx.version>
     </properties>
+
+    <dependencies>
+        <!-- JavaFX (Controls bringt Base und Graphics automatisch mit) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+    </dependencies>
 
     <build>
         <!-- deine Klassen liegen in src/chat, nicht in src/main/java -->
         <sourceDirectory>src</sourceDirectory>
 
         <plugins>
+            <!-- Server-JAR und Client-JAR (Kommandozeile), wie bisher -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
@@ -46,7 +58,8 @@
                             </archive>
                         </configuration>
                     </execution>
-                    <!-- 2. JAR: der Client -->
+
+                    <!-- 2. JAR: der Client (Kommandozeile) -->
                     <execution>
                         <id>client-jar</id>
                         <phase>package</phase>
@@ -58,6 +71,33 @@
                             <archive>
                                 <manifest>
                                     <mainClass>chat.Client</mainClass>
+                                </manifest>
+                            </archive>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- 3. JAR: der GUI-Client mit allen JavaFX-Teilen drin (Fat-JAR) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.7.1</version>
+                <executions>
+                    <execution>
+                        <id>gui-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <descriptorRefs>
+                                <descriptorRef>jar-with-dependencies</descriptorRef>
+                            </descriptorRefs>
+                            <archive>
+                                <manifest>
+                                    <!-- GuiStart erbt nicht von Application, sonst startet das JAR nicht -->
+                                    <mainClass>chat.GuiStart</mainClass>
                                 </manifest>
                             </archive>
                         </configuration>
